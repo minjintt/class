@@ -435,6 +435,104 @@ body.standalone .standalone-note{display:block}
   .bell-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 30px 32px; gap:4px}
   .bell-inner{padding:14px}
 }
+
+/* ---------- 홈: 큰 달력 ---------- */
+.home-grid{grid-template-columns:minmax(0,2.6fr) minmax(300px,1fr)}
+body:not(.authed) .home-grid{grid-template-columns:1fr}
+body:not(.authed) .home-left{display:none}
+.home-right .clock-card{flex-direction:column; align-items:flex-start; gap:2px; padding:18px 22px}
+.home-right .big-time{font-size:clamp(2rem,3.2vw,3.1rem)}
+.cal-head h2{font-size:1.5rem}
+.cal-dow div{font-size:1.02rem}
+.cal-grid{grid-auto-rows:minmax(max(104px,calc((100dvh - 330px) / 6)),auto)}
+.cell{gap:3px}
+.cell .num{font-size:1.15rem}
+.chip{font-size:.9rem; padding:2px 6px}
+.more{font-size:.82rem}
+.cell.holiday .num{color:var(--sun)}
+.cell.today.holiday .num{color:var(--accent-text)}
+.hol{font-size:.8rem; font-weight:700; color:var(--sun); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2}
+.day-hol{margin:-2px 0 10px; color:var(--sun); font-weight:700}
+.day-hol span{display:inline-block; padding:3px 10px; border-radius:999px; background:color-mix(in srgb,var(--sun) 12%,transparent); margin:0 6px 4px 0}
+@media (max-width:900px){.home-grid{grid-template-columns:1fr}.cal-grid{grid-auto-rows:minmax(84px,auto)}}
+@media (max-width:700px){.hol{display:none}.cal-grid{grid-auto-rows:minmax(54px,auto)}.cell .num{font-size:1rem}
+  .cal-head{gap:5px}.cal-head h2{font-size:1.1rem; white-space:nowrap}.cal-head .btn{padding:0 10px}}
+
+/* ---------- 휴일 · 저장함 · 뽑기 창 ---------- */
+.hol-add{display:flex; gap:8px; flex-wrap:wrap}
+.hol-add input[type=text]{flex:1 1 180px}
+.hol-quick{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.hol-h{margin:8px 0 0; font-size:.95rem}
+.hol-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; max-height:40vh; overflow:auto}
+.hol-list li{display:flex; align-items:center; gap:10px; padding:6px 6px 6px 12px; border-radius:10px; background:var(--bg)}
+.hol-list .d{font-variant-numeric:tabular-nums; font-weight:700; min-width:8.5em; color:var(--sun)}
+.hol-list .n{flex:1; min-width:0; overflow-wrap:anywhere}
+.hol-list .past{opacity:.55}
+.hol-builtin summary{cursor:pointer; color:var(--muted); font-size:.9rem; padding:4px 0}
+.save-list .d{color:var(--muted); font-weight:500; font-size:.85rem; min-width:0}
+.save-list .n{font-weight:700}
+.save-file{display:flex; gap:6px; flex-wrap:wrap}
+.pick-dialog{width:min(820px,calc(100vw - 24px))}
+.pick-set{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; font-size:.95rem}
+.pick-set label{display:flex; align-items:center; gap:6px}
+.pick-set input[type=number]{width:70px; text-align:center; padding:0 6px}
+.pick-ex input{width:150px}
+.chk input{width:18px; height:18px; accent-color:var(--accent)}
+.pick-stage{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:18px; min-height:clamp(180px,34vh,340px); border-radius:18px; background:var(--accent-soft); padding:12px}
+.pick-num{font-size:clamp(5rem,16vh,10rem); font-weight:800; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; min-width:1.4em; text-align:center}
+.pick-stage.many .pick-num{font-size:clamp(3.2rem,10vh,6rem)}
+.pick-stage.rolling .pick-num{opacity:.5}
+.pick-ph{font-size:2rem; font-weight:800; color:var(--muted)}
+.pick-num small{display:block; font-size:.2em; color:var(--muted); text-align:center; margin-top:6px}
+.pick-actions{display:flex; gap:8px}
+.pick-actions .btn{flex:1}
+.pick-actions #pick-go{flex:2}
+.pick-info{font-size:.9rem; color:var(--muted); text-align:center}
+.pick-history{display:flex; flex-wrap:wrap; gap:6px; justify-content:center}
+.pick-history span{min-width:2.4em; text-align:center; padding:3px 8px; border-radius:8px; background:var(--bg); border:1px solid var(--line); font-weight:700; font-variant-numeric:tabular-nums}
+
+/* ---------- 판: 도구 · 도형 ---------- */
+.tool-seg{min-width:0 !important}
+.tool-seg button{padding:0 12px; white-space:nowrap}
+.sub-bar{min-height:44px}
+.tool-opts{display:none; align-items:center; gap:6px; flex-wrap:wrap}
+.board-wrap[data-tool="text"] .tool-opts[data-for~="text"],
+.board-wrap[data-tool="shape"] .tool-opts[data-for~="shape"],
+.board-wrap[data-tool="pen"] .tool-opts[data-for~="pen"],
+.board-wrap[data-tool="erase"] .tool-opts[data-for~="erase"]{display:flex}
+.tool-opts.note{font-size:.9rem}
+.tool-opts .chk{display:flex; gap:6px; align-items:center; font-size:.9rem; color:var(--text)}
+.pen-w{min-width:0 !important}
+.pen-w button{padding:0 12px; white-space:nowrap}
+.board-bar .btn{white-space:nowrap}
+.board-bar input[type=range]#grid-size{width:90px}
+.sub-bar{gap:6px}
+.sub-bar .btn,.sub-bar .seg button{min-height:38px; padding:0 10px; font-size:.9rem}
+.sub-bar .shape-menu summary.btn{padding:0 8px}
+.sub-bar .swatch{width:30px; height:30px}
+.tm-actions .btn{white-space:nowrap}
+.swatches{display:flex; gap:4px}
+.swatch{width:34px; height:34px; border-radius:50%; border:3px solid var(--card); box-shadow:0 0 0 1px var(--line); padding:0}
+.swatch.on{box-shadow:0 0 0 3px var(--accent)}
+.shape-menu .menu-pop{left:0; right:auto; min-width:190px; z-index:30}
+.shape-menu .menu-pop button{display:flex; align-items:center; gap:10px}
+.shape-menu summary.btn{gap:6px}
+.shape-menu svg{width:26px; height:22px; flex:none}
+.draw-layer{position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; overflow:visible}
+.board:not([data-tool="text"]) .draw-layer{pointer-events:auto; touch-action:none}
+.board[data-tool="pen"] .draw-layer{cursor:crosshair}
+.board[data-tool="erase"] .draw-layer{cursor:cell}
+.draw-layer .shp{pointer-events:none}
+.board[data-tool="shape"] .draw-layer .shp,.board[data-tool="erase"] .draw-layer .shp{pointer-events:all}
+.board[data-tool="shape"] .draw-layer .shp{cursor:move}
+.draw-layer .hit{fill:none; stroke:transparent}
+.draw-layer .sel-box{fill:none; stroke:#2f6fd6; stroke-width:1.5; stroke-dasharray:6 4; pointer-events:none}
+.draw-layer .hdl{fill:#fff; stroke:#2f6fd6; stroke-width:2; cursor:nwse-resize}
+.draw-layer .hdl.rot{cursor:grab}
+.draw-layer .hdl-line{stroke:#2f6fd6; stroke-width:1.5; pointer-events:none}
+.board[data-tool="erase"] .draw-layer .shp:hover{opacity:.45}
+.board[data-tool="shape"] .draw-layer .shp.open *,.board[data-tool="erase"] .draw-layer .shp.open *{pointer-events:stroke}
+@media (max-width:760px){.tool-seg button{padding:0 8px; font-size:.85rem}}
 </style>
 </head>
 <body class="checking">
@@ -478,16 +576,13 @@ body.standalone .standalone-note{display:block}
     <div class="page-heading"><h1>일정</h1></div>
     <div class="home-grid">
       <div class="home-left">
-        <div class="card clock-card">
-          <div class="big-time js-time">--:--:--</div>
-          <div class="big-date js-date"></div>
-        </div>
         <div class="card need-auth" id="cal-card">
           <div class="cal-head">
             <button class="btn" id="cal-prev" aria-label="이전 달">◀</button>
             <h2 id="cal-title"></h2>
             <button class="btn" id="cal-today">오늘</button>
             <button class="btn" id="cal-next" aria-label="다음 달">▶</button>
+            <button class="btn small" id="hol-open" title="임시공휴일·재량휴업일 추가">휴일</button>
           </div>
           <div class="cal-dow">
             <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
@@ -495,9 +590,14 @@ body.standalone .standalone-note{display:block}
           <div class="cal-grid" id="cal-grid"></div>
         </div>
       </div>
-      <div class="home-right need-auth">
+      <div class="home-right">
+      <div class="card clock-card">
+        <div class="big-time js-time">--:--:--</div>
+        <div class="big-date js-date"></div>
+      </div>
       <div class="card need-auth" id="day-card">
         <p class="eyebrow">SCHEDULE</p><div class="day-head"><h2 id="day-title"></h2></div>
+        <div class="day-hol" id="day-hol" hidden></div>
         <ul class="ev-list" id="ev-list"></ul>
         <div id="event-recovery" hidden><span class="note" id="event-recovery-text"></span><button class="btn small" id="event-recovery-btn">실패한 입력 복원</button></div>
         <div class="add-row">
@@ -507,7 +607,6 @@ body.standalone .standalone-note{display:block}
           <details class="repeat-options"><summary>반복 일정 설정</summary><div class="repeat-row"><label>반복 <select id="ev-repeat"><option value="none">반복 안 함</option><option value="daily">매일</option><option value="weekdays">평일</option><option value="weekly">매주 같은 요일</option></select></label><label>마지막 날 <input type="date" id="ev-until" aria-label="반복 마지막 날"></label></div><p class="note">선택한 날짜부터 최대 1년간 등록합니다. 등록 후 각 날짜의 일정을 개별 수정·삭제할 수 있습니다.</p></details>
         </div>
       </div>
-      <div class="card need-auth home-tasks"><div class="day-head"><h2>남은 할 일 <span id="home-task-count" class="count-pill">0</span></h2><button class="btn small" id="open-tasks">전체 보기 ↗</button></div><ul id="home-task-list" class="memo-list"></ul></div>
       </div>
       <div class="card gate">
         <h2>로그인이 필요합니다</h2>
@@ -641,17 +740,35 @@ body.standalone .standalone-note{display:block}
       </div>
       <div class="board-wrap" id="board-wrap">
         <div class="board-bar">
+          <div class="seg tool-seg" id="tool-mode" role="group" aria-label="판 도구">
+            <button type="button" data-tool="text" class="on">✏️ 글쓰기</button>
+            <button type="button" data-tool="shape">🔷 도형</button>
+            <button type="button" data-tool="pen">🖊 펜</button>
+            <button type="button" data-tool="erase">🧽 지우개</button>
+          </div>
           <div class="seg" id="board-mode">
             <button type="button" data-bg="white">흰색</button>
             <button type="button" data-bg="grid">모눈</button>
             <button type="button" data-bg="lines">줄 노트</button>
           </div>
           <label>간격 <input type="range" id="grid-size" min="16" max="90" step="2" value="40" aria-label="간격"></label>
-          <span class="text-tools"><button type="button" class="btn" id="txt-smaller" title="글자 작게">가−</button><button type="button" class="btn" id="txt-bigger" title="글자 크게">가+</button><button type="button" class="btn" id="txt-clear">글 지우기</button></span>
-          <span class="spacer"></span><button type="button" class="btn" id="layout-btn">보드 넓게</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn" id="pick-open" title="번호 뽑기">🎲 뽑기</button>
+          <button type="button" class="btn" id="saves-open" title="판서 저장함">💾 저장함</button>
+        </div>
+        <div class="board-bar sub-bar" id="sub-bar">
+          <span class="tool-opts" data-for="text"><button type="button" class="btn" id="txt-smaller" title="글자 작게">가−</button><button type="button" class="btn" id="txt-bigger" title="글자 크게">가+</button><button type="button" class="btn" id="txt-clear">글 지우기</button></span>
+          <span class="tool-opts" data-for="shape" id="shape-menus"></span>
+          <span class="tool-opts" data-for="shape pen"><span class="swatches" id="swatches" role="group" aria-label="색"></span></span>
+          <span class="tool-opts" data-for="shape"><label class="chk"><input type="checkbox" id="shape-fill"> 채우기</label><button type="button" class="btn" id="shape-dup" disabled>복제</button><button type="button" class="btn" id="shape-del" disabled>🗑 삭제</button></span>
+          <span class="tool-opts" data-for="pen"><span class="seg pen-w" id="pen-width"><button type="button" data-w="3">가늘게</button><button type="button" data-w="6" class="on">보통</button><button type="button" data-w="12">굵게</button></span></span>
+          <span class="tool-opts note" data-for="erase">지울 도형이나 선을 누르거나 문지르세요.</span>
+          <span class="tool-opts" data-for="shape pen erase"><button type="button" class="btn" id="draw-clear" title="도형과 그림 모두 지우기">모두 지우기</button></span>
+          <span class="spacer"></span>
+          <button type="button" class="btn" id="layout-btn">보드 넓게</button>
           <button type="button" class="btn" id="fs-btn">전체 화면</button>
         </div>
-        <div class="board" id="board" data-bg="white"><textarea class="board-text" id="board-text" spellcheck="false" aria-label="판에 타이핑"></textarea></div>
+        <div class="board" id="board" data-bg="white" data-tool="text"><textarea class="board-text" id="board-text" spellcheck="false" aria-label="판에 타이핑"></textarea><svg class="draw-layer" id="draw-layer" aria-label="도형과 그림"></svg></div>
       </div>
     </div>
   </section>
@@ -671,6 +788,59 @@ body.standalone .standalone-note{display:block}
       <button type="button" class="btn small" id="bell-test-end">종료음 듣기</button>
     </div>
     <div class="bell-foot"><button type="button" class="btn small" id="bell-reset">기본 시정표로</button><button type="button" class="btn primary" id="bell-done">완료</button></div>
+  </div>
+</dialog>
+
+<dialog class="bell-dialog" id="hol-dialog" aria-labelledby="hol-title">
+  <div class="bell-inner">
+    <div class="bell-top"><h2 id="hol-title">휴일 관리</h2><button type="button" class="ico" id="hol-close" aria-label="닫기">✕</button></div>
+    <p class="note">임시공휴일·재량휴업일처럼 달력에 없는 쉬는 날을 추가하면 빨간색으로 표시됩니다. 계정에 저장되어 다른 기기에서도 보입니다.</p>
+    <div class="hol-add">
+      <input type="date" id="hol-date" aria-label="날짜">
+      <input type="text" id="hol-name" maxlength="20" placeholder="이름 (예: 임시공휴일)" value="임시공휴일" aria-label="휴일 이름">
+      <button type="button" class="btn primary" id="hol-add">추가</button>
+    </div>
+    <div class="hol-quick"><span class="note">빠른 입력:</span><button type="button" class="btn small" data-name="임시공휴일">임시공휴일</button><button type="button" class="btn small" data-name="재량휴업일">재량휴업일</button><button type="button" class="btn small" data-name="개교기념일">개교기념일</button></div>
+    <h3 class="hol-h">직접 추가한 휴일</h3>
+    <ul class="hol-list" id="hol-custom"></ul>
+    <details class="hol-builtin"><summary id="hol-builtin-sum">법정 공휴일 보기</summary><ul class="hol-list" id="hol-builtin"></ul><p class="note">법정 공휴일은 2025~2030년이 들어 있습니다(2026년부터 노동절·제헌절 포함). 선거일은 법정 기준으로 계산한 날짜입니다.</p></details>
+    <div class="bell-foot"><span></span><button type="button" class="btn primary" id="hol-done">완료</button></div>
+  </div>
+</dialog>
+
+<dialog class="bell-dialog pick-dialog" id="pick-dialog" aria-labelledby="pick-title">
+  <div class="bell-inner">
+    <div class="bell-top"><h2 id="pick-title">🎲 번호 뽑기</h2><button type="button" class="ico" id="pick-close" aria-label="닫기">✕</button></div>
+    <div class="pick-set">
+      <label>인원 <input type="number" id="pick-total" min="1" max="99" value="25" aria-label="전체 인원"> 명</label>
+      <label>한 번에 <input type="number" id="pick-count" min="1" max="10" value="1" aria-label="한 번에 뽑을 수"> 명</label>
+      <label class="chk"><input type="checkbox" id="pick-norepeat" checked> 뽑힌 번호 빼기</label>
+      <label class="pick-ex">빼둘 번호 <input type="text" id="pick-exclude" placeholder="예: 3, 15" aria-label="뽑지 않을 번호"></label>
+    </div>
+    <div class="pick-stage" id="pick-stage" aria-live="polite"><span class="pick-ph">준비</span></div>
+    <div class="pick-actions">
+      <button type="button" class="btn primary big" id="pick-go">뽑기</button>
+      <button type="button" class="btn big" id="pick-reset">처음부터</button>
+    </div>
+    <div class="pick-info"><span id="pick-left"></span></div>
+    <div class="pick-history" id="pick-history"></div>
+    <p class="note">이름 없이 번호만 다루며, 설정은 이 컴퓨터에만 저장됩니다. Enter: 뽑기</p>
+  </div>
+</dialog>
+
+<dialog class="bell-dialog" id="saves-dialog" aria-labelledby="saves-title">
+  <div class="bell-inner">
+    <div class="bell-top"><h2 id="saves-title">💾 판서 저장함</h2><button type="button" class="ico" id="saves-close" aria-label="닫기">✕</button></div>
+    <p class="note">지금 판의 글·도형·그림·배경을 한 장으로 저장합니다. 이 컴퓨터에만 저장되니 다른 컴퓨터로 옮길 때는 파일로 내보내세요.</p>
+    <div class="hol-add">
+      <input type="text" id="save-name" maxlength="40" placeholder="이름 (예: 3학년 2단원 1차시)" aria-label="저장 이름">
+      <button type="button" class="btn primary" id="save-add">현재 판 저장</button>
+    </div>
+    <ul class="hol-list save-list" id="save-list"></ul>
+    <div class="bell-foot">
+      <span class="save-file"><button type="button" class="btn small" id="save-export">파일로 내보내기</button><button type="button" class="btn small" id="save-import">파일 가져오기</button><input type="file" id="save-file" accept=".json,application/json" hidden></span>
+      <span class="save-file"><button type="button" class="btn small" id="save-new">새 판</button><button type="button" class="btn primary" id="saves-done">닫기</button></span>
+    </div>
   </div>
 </dialog>
 
@@ -735,7 +905,6 @@ body.standalone .standalone-note{display:block}
   $('#demo-start').onclick=()=>{const u=new URL(location.href);u.searchParams.set('demo','1');location.href=u.href;};
   $('#demo-exit').onclick=()=>{const u=new URL(location.href);u.searchParams.delete('demo');location.href=u.href;};
   $('#timer-focus').onclick=()=>{const on=$('.class-wrap').classList.toggle('timer-focus');$('#timer-focus').textContent=on?'기본 화면으로':'타이머 크게 보기';};
-  $('#open-tasks').onclick = () => setTab('memo');
   /* ----- 테마 ----- */
   function setTheme(t){
     document.documentElement.setAttribute('data-theme', t);
@@ -889,14 +1058,14 @@ body.standalone .standalone-note{display:block}
   // 스페이스바: 수업 탭에서 시작/정지
   function isTyping(t){ return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.closest('summary,a') || t.isContentEditable); }
   document.addEventListener('keydown', e => {
-    if (e.code !== 'Space' || currentTab !== 'class' || isTyping(e.target)) return;
+    if (e.code !== 'Space' || currentTab !== 'class' || isTyping(e.target) || document.querySelector('dialog[open]')) return;
     e.preventDefault();
     if (e.repeat) return;
     if (document.activeElement && document.activeElement.tagName === 'BUTTON') document.activeElement.blur();
     toggleTimer();
   });
   document.addEventListener('keyup', e => {
-    if (e.code === 'Space' && currentTab === 'class' && !isTyping(e.target)) e.preventDefault();
+    if (e.code === 'Space' && currentTab === 'class' && !isTyping(e.target) && !document.querySelector('dialog[open]')) e.preventDefault();
   });
   document.addEventListener('pointerdown', unlockAudio, { once: true });
   document.addEventListener('keydown', unlockAudio, { once: true });
@@ -949,6 +1118,8 @@ body.standalone .standalone-note{display:block}
     boardText.value = ''; saveBoardText();
     toast('판의 글을 지웠습니다.', () => { boardText.value = prev; saveBoardText(); });
   };
+  // 도형·저장함 코드(아래 별도 스크립트)에서 쓰는 판 상태
+  window.Dash.boardApi = { state: boardState, apply: applyBoard, text: boardText, saveText: saveBoardText, isTyping, tab: () => currentTab, fonts: FONT_STEPS };
 
   /* ----- 전체 화면 ----- */
   const paneClass = $('#pane-class');
@@ -1151,6 +1322,591 @@ body.standalone .standalone-note{display:block}
 })();
 </script>
 
+<!-- ============ 판: 도형 · 펜 · 지우개 / 번호 뽑기 / 판서 저장함 (이 컴퓨터에만 저장) ============ -->
+<script>
+(function(){
+  'use strict';
+  const D = window.Dash, B = D.boardApi;
+  const { $, $$, store, esc, pad, toast } = D;
+  const board = $('#board'), wrap = $('#board-wrap'), svg = $('#draw-layer');
+  const COLORS = ['#1d2926', '#d93636', '#2f6fd6', '#1f9d55', '#e07b00', '#8a3ffc'];
+  const COLOR_NAMES = ['검정', '빨강', '파랑', '초록', '주황', '보라'];
+  const isColor = c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c);
+  const num = (v, d) => Number.isFinite(Number(v)) ? Number(v) : d;
+  const r1 = v => Math.round(v * 10) / 10;
+  const dialogOpen = () => !!document.querySelector('dialog[open]');
+
+  /* ----- 도형 정의: 가운데를 (0,0)으로 둔 좌표 ----- */
+  const poly = pts => 'M' + pts.map(p => r1(p[0]) + ',' + r1(p[1])).join('L') + 'Z';
+  const regular = (n, w, h, rot0) => {
+    const raw = [];
+    for (let i = 0; i < n; i++){ const a = rot0 + i * 2 * Math.PI / n; raw.push([Math.cos(a), Math.sin(a)]); }
+    const xs = raw.map(p => p[0]), ys = raw.map(p => p[1]);
+    const minx = Math.min(...xs), maxx = Math.max(...xs), miny = Math.min(...ys), maxy = Math.max(...ys);
+    return raw.map(p => [(p[0] - (minx + maxx) / 2) / (maxx - minx) * w, (p[1] - (miny + maxy) / 2) / (maxy - miny) * h]);
+  };
+  // step: 모눈에 맞출 때 가로·세로를 몇 칸 단위로 맞출지 (꼭짓점이 칸 중간에 오지 않도록)
+  const SHAPES = {
+    square:   { name:'정사각형', group:'quad', ratio:1, size:[4,4],
+                draw:(w, h) => ({ d: poly([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]]) }) },
+    rect:     { name:'직사각형', group:'quad', size:[6,4],
+                draw:(w, h) => ({ d: poly([[-w/2,-h/2],[w/2,-h/2],[w/2,h/2],[-w/2,h/2]]) }) },
+    rhombus:  { name:'마름모', group:'quad', size:[6,4], step:[2,2],
+                draw:(w, h) => ({ d: poly([[0,-h/2],[w/2,0],[0,h/2],[-w/2,0]]) }) },
+    para:     { name:'평행사변형', group:'quad', size:[6,3], k:2,
+                draw:(w, h, k) => ({ d: poly([[-w/2+k,-h/2],[w/2,-h/2],[w/2-k,h/2],[-w/2,h/2]]) }) },
+    trap:     { name:'사다리꼴', group:'quad', size:[6,3], k:1,
+                draw:(w, h, k) => ({ d: poly([[-w/2+k,-h/2],[w/2-k,-h/2],[w/2,h/2],[-w/2,h/2]]) }) },
+    triEq:    { name:'정삼각형', group:'tri', ratio:Math.sqrt(3)/2, size:[4,0],
+                draw:(w, h) => ({ d: poly([[0,-h/2],[w/2,h/2],[-w/2,h/2]]) }) },
+    triRight: { name:'직각삼각형', group:'tri', size:[4,3],
+                draw:(w, h) => { const m = Math.min(16, w / 4, h / 4);
+                  return { d: poly([[-w/2,-h/2],[w/2,h/2],[-w/2,h/2]]), d2: 'M' + r1(-w/2+m) + ',' + r1(h/2) + 'V' + r1(h/2-m) + 'H' + r1(-w/2) }; } },
+    triIso:   { name:'이등변삼각형', group:'tri', size:[4,5], step:[2,1],
+                draw:(w, h) => ({ d: poly([[0,-h/2],[w/2,h/2],[-w/2,h/2]]) }) },
+    circle:   { name:'원', group:'round', ratio:1, size:[4,4], step:[2,2],
+                draw:(w, h) => ({ d: 'M' + r1(-w/2) + ',0a' + r1(w/2) + ',' + r1(h/2) + ' 0 1,0 ' + r1(w) + ',0a' + r1(w/2) + ',' + r1(h/2) + ' 0 1,0 ' + r1(-w) + ',0Z', dot:[[0,0]] }) },
+    penta:    { name:'정오각형', group:'round', ratio:0.951, size:[4,0],
+                draw:(w, h) => ({ d: poly(regular(5, w, h, -Math.PI/2)) }) },
+    hexa:     { name:'정육각형', group:'round', ratio:0.866, size:[4,0],
+                draw:(w, h) => ({ d: poly(regular(6, w, h, 0)) }) },
+    cuboid:   { name:'직육면체', group:'solid', size:[6,5], k:2,
+                draw:(w, h, k) => {
+                  const x0 = -w/2, y0 = -h/2, x1 = w/2, y1 = h/2;
+                  const L = (a, b, c, d) => 'M' + r1(a) + ',' + r1(b) + 'L' + r1(c) + ',' + r1(d);
+                  return {
+                    d: poly([[x0,y0+k],[x1-k,y0+k],[x1-k,y1],[x0,y1]]) + L(x0,y0+k,x0+k,y0) + L(x0+k,y0,x1,y0) + L(x1,y0,x1,y1-k) + L(x1-k,y0+k,x1,y0) + L(x1-k,y1,x1,y1-k),
+                    dash: L(x0+k,y1-k,x0,y1) + L(x0+k,y1-k,x1,y1-k) + L(x0+k,y1-k,x0+k,y0),
+                    hit: poly([[x0,y0+k],[x0+k,y0],[x1,y0],[x1,y1-k],[x1-k,y1],[x0,y1]])
+                  };
+                } },
+    segment:  { name:'선분', group:'line', line:true },
+    ray:      { name:'반직선', group:'line', line:true },
+    line:     { name:'직선', group:'line', line:true }
+  };
+  const GROUPS = [['quad','사각형'],['tri','삼각형'],['round','원·다각형'],['solid','입체'],['line','선']];
+
+  /* ----- 상태 ----- */
+  let shapes = [];
+  try{ shapes = sanitize(JSON.parse(store.get('dash.shapes', '[]'))); }catch(e){ shapes = []; }
+  let style = { c: COLORS[0], fill: false, pw: 6 };
+  try{ const s = JSON.parse(store.get('dash.drawStyle', '{}')); if (s && typeof s === 'object'){ if (isColor(s.c)) style.c = s.c; style.fill = s.fill === true; if ([3,6,12].includes(s.pw)) style.pw = s.pw; } }catch(e){}
+  let tool = ['text','shape','pen','erase'].includes(store.get('dash.tool', 'text')) ? store.get('dash.tool', 'text') : 'text';
+  let selId = null, action = null, insertN = 0;
+
+  function sanitize(list){
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    list.slice(0, 500).forEach(s => {
+      if (!s || typeof s !== 'object' || (!SHAPES[s.type] && s.type !== 'pen')) return;
+      const o = { id: typeof s.id === 'string' ? s.id.slice(0, 40) : uid(), type: s.type, c: isColor(s.c) ? s.c : COLORS[0] };
+      if (s.type === 'pen'){
+        if (!Array.isArray(s.pts)) return;
+        o.pts = s.pts.slice(0, 6000).map(v => Math.round(num(v, 0)));
+        if (o.pts.length < 2 || o.pts.length % 2) return;
+        o.w = [3,6,12].includes(s.w) ? s.w : 6;
+      } else if (SHAPES[s.type].line){
+        ['x1','y1','x2','y2'].forEach(k => o[k] = num(s[k], 0));
+      } else {
+        o.x = num(s.x, 0); o.y = num(s.y, 0);
+        o.w = Math.max(8, num(s.w, 100)); o.h = Math.max(8, num(s.h, 100));
+        o.r = num(s.r, 0) % 360; o.k = Math.max(0, num(s.k, 0)); o.fill = s.fill === true;
+      }
+      out.push(o);
+    });
+    return out;
+  }
+  function uid(){ return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  let saveTimer;
+  function saveShapes(){ clearTimeout(saveTimer); store.set('dash.shapes', JSON.stringify(shapes)); }
+  function saveSoon(){ clearTimeout(saveTimer); saveTimer = setTimeout(saveShapes, 300); }
+  window.addEventListener('pagehide', saveShapes);
+  const saveStyle = () => store.set('dash.drawStyle', JSON.stringify(style));
+
+  /* ----- 모눈 맞춤 ----- */
+  const gridOn = () => B.state.bg === 'grid';
+  const unit = () => gridOn() ? B.state.size : 40;
+  // 모눈 선은 칸 간격마다 1px 두께로 그려지므로 선의 가운데(+0.5)에 맞춥니다.
+  const snapP = v => Math.round((v - 0.5) / B.state.size) * B.state.size + 0.5;
+  const snapLen = (v, step) => { const g = B.state.size * (step || 1); return Math.max(g, Math.round(v / g) * g); };
+  const right = s => ((s.r % 360) + 360) % 360 === 0;
+
+  /* ----- 그리기 ----- */
+  const rad = d => d * Math.PI / 180;
+  const rotV = (x, y, deg) => { const a = rad(deg), c = Math.cos(a), s = Math.sin(a); return [x * c - y * s, x * s + y * c]; };
+  function penD(p){
+    if (p.length <= 4) return 'M' + p[0] + ',' + p[1] + 'L' + (p[2] ?? p[0]) + ',' + (p[3] ?? p[1] + 0.1);
+    let d = 'M' + p[0] + ',' + p[1];
+    for (let i = 2; i < p.length - 2; i += 2){
+      const mx = (p[i] + p[i + 2]) / 2, my = (p[i + 1] + p[i + 3]) / 2;
+      d += 'Q' + p[i] + ',' + p[i + 1] + ' ' + r1(mx) + ',' + r1(my);
+    }
+    return d + 'L' + p[p.length - 2] + ',' + p[p.length - 1];
+  }
+  function lineEnds(s){
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, far = 6000;
+    if (s.type === 'ray') return [s.x1, s.y1, s.x2 + ux * far, s.y2 + uy * far];
+    if (s.type === 'line') return [s.x1 - ux * far, s.y1 - uy * far, s.x2 + ux * far, s.y2 + uy * far];
+    return [s.x1, s.y1, s.x2, s.y2];
+  }
+  function shapeSVG(s){
+    const id = ' data-id="' + esc(s.id) + '"';
+    if (s.type === 'pen'){
+      const d = penD(s.pts);
+      return '<g class="shp open"' + id + '><path class="hit" d="' + d + '" stroke-width="' + Math.max(18, s.w + 12) + '" stroke-linecap="round"/>' +
+        '<path d="' + d + '" fill="none" stroke="' + s.c + '" stroke-width="' + s.w + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    }
+    const def = SHAPES[s.type];
+    if (def.line){
+      const e = lineEnds(s), L = 'M' + r1(e[0]) + ',' + r1(e[1]) + 'L' + r1(e[2]) + ',' + r1(e[3]);
+      return '<g class="shp open"' + id + '><path class="hit" d="' + L + '" stroke-width="20"/>' +
+        '<path d="' + L + '" stroke="' + s.c + '" stroke-width="3" stroke-linecap="round"/>' +
+        '<circle cx="' + r1(s.x1) + '" cy="' + r1(s.y1) + '" r="6" fill="' + s.c + '"/><circle cx="' + r1(s.x2) + '" cy="' + r1(s.y2) + '" r="6" fill="' + s.c + '"/></g>';
+    }
+    const g = def.draw(s.w, s.h, s.k);
+    const fill = s.fill ? s.c : 'none';
+    return '<g class="shp"' + id + ' transform="translate(' + r1(s.x) + ' ' + r1(s.y) + ') rotate(' + r1(s.r) + ')">' +
+      '<path class="hit" d="' + (g.hit || g.d) + '" stroke-width="16"/>' +
+      '<path d="' + g.d + '" fill="' + fill + '" fill-opacity=".22" stroke="' + s.c + '" stroke-width="3" stroke-linejoin="round"/>' +
+      (g.d2 ? '<path d="' + g.d2 + '" fill="none" stroke="' + s.c + '" stroke-width="2"/>' : '') +
+      (g.dash ? '<path d="' + g.dash + '" fill="none" stroke="' + s.c + '" stroke-width="2.5" stroke-dasharray="8 6"/>' : '') +
+      (g.dot ? g.dot.map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="' + s.c + '"/>').join('') : '') + '</g>';
+  }
+  function penBox(s){
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let i = 0; i < s.pts.length; i += 2){ x0 = Math.min(x0, s.pts[i]); x1 = Math.max(x1, s.pts[i]); y0 = Math.min(y0, s.pts[i + 1]); y1 = Math.max(y1, s.pts[i + 1]); }
+    return [x0, y0, x1, y1];
+  }
+  function selSVG(s){
+    if (s.type === 'pen'){
+      const b = penBox(s), m = s.w / 2 + 8;
+      return '<rect class="sel-box" x="' + (b[0] - m) + '" y="' + (b[1] - m) + '" width="' + (b[2] - b[0] + 2 * m) + '" height="' + (b[3] - b[1] + 2 * m) + '" rx="6"/>';
+    }
+    if (SHAPES[s.type].line){
+      return '<circle class="hdl" data-h="p1" cx="' + r1(s.x1) + '" cy="' + r1(s.y1) + '" r="11"/><circle class="hdl" data-h="p2" cx="' + r1(s.x2) + '" cy="' + r1(s.y2) + '" r="11"/>';
+    }
+    const w = s.w / 2 + 6, h = s.h / 2 + 6;
+    let out = '<g transform="translate(' + r1(s.x) + ' ' + r1(s.y) + ') rotate(' + r1(s.r) + ')">' +
+      '<rect class="sel-box" x="' + (-w) + '" y="' + (-h) + '" width="' + (2 * w) + '" height="' + (2 * h) + '"/>' +
+      '<line class="hdl-line" x1="0" y1="' + (-h) + '" x2="0" y2="' + (-h - 30) + '"/>' +
+      '<circle class="hdl rot" data-h="rot" cx="0" cy="' + (-h - 30) + '" r="11"/>';
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([sx, sy]) => {
+      out += '<rect class="hdl" data-h="' + sx + ',' + sy + '" x="' + (sx * w - 9) + '" y="' + (sy * h - 9) + '" width="18" height="18" rx="4"/>';
+    });
+    return out + '</g>';
+  }
+  function render(){
+    const sel = tool === 'shape' && shapes.find(s => s.id === selId);
+    if (!sel) selId = null;
+    svg.innerHTML = shapes.map(shapeSVG).join('') + (sel ? selSVG(sel) : '') + '<path id="live-pen" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    $('#shape-del').disabled = $('#shape-dup').disabled = !sel;
+  }
+
+  /* ----- 도구 모음 ----- */
+  function iconSVG(type){
+    const def = SHAPES[type];
+    if (def.line){
+      const L = type === 'segment' ? 'M-9,0L9,0' : type === 'ray' ? 'M-9,0L13,0' : 'M-13,0L13,0';
+      return '<svg viewBox="-14 -11 28 22" aria-hidden="true"><path d="' + L + '" stroke="currentColor" stroke-width="2"/><circle cx="-6" cy="0" r="2.5" fill="currentColor"/><circle cx="6" cy="0" r="2.5" fill="currentColor"/></svg>';
+    }
+    const [sw, sh] = def.size; let w = 22, h = def.ratio ? 22 * def.ratio : 22 * sh / sw;
+    if (h > 18){ w = w * 18 / h; h = 18; }
+    const g = def.draw(w, h, def.k ? def.k * w / sw : 0);
+    return '<svg viewBox="-14 -11 28 22" aria-hidden="true"><path d="' + g.d + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' + (g.dash ? '<path d="' + g.dash + '" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2"/>' : '') + '</svg>';
+  }
+  $('#shape-menus').innerHTML = GROUPS.map(([g, label]) => {
+    const items = Object.keys(SHAPES).filter(k => SHAPES[k].group === g);
+    return '<details class="menu shape-menu"><summary class="btn">' + iconSVG(items[0]) + label + ' ▾</summary><div class="menu-pop">' +
+      items.map(k => '<button type="button" data-shape="' + k + '">' + iconSVG(k) + SHAPES[k].name + '</button>').join('') + '</div></details>';
+  }).join('');
+  const closeMenus = except => $$('.shape-menu').forEach(m => { if (m !== except) m.open = false; });
+  $$('.shape-menu').forEach(m => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.shape-menu')) closeMenus(); });
+  $('#shape-menus').addEventListener('click', e => {
+    const b = e.target.closest('[data-shape]'); if (!b) return;
+    closeMenus(); addShape(b.dataset.shape);
+  });
+
+  $('#swatches').innerHTML = COLORS.map((c, i) => '<button type="button" class="swatch" data-c="' + c + '" style="background:' + c + '" title="' + COLOR_NAMES[i] + '" aria-label="' + COLOR_NAMES[i] + '"></button>').join('');
+  function renderStyle(){
+    $$('#swatches .swatch').forEach(b => { const on = b.dataset.c === style.c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    $('#shape-fill').checked = style.fill;
+    $$('#pen-width button').forEach(b => b.classList.toggle('on', Number(b.dataset.w) === style.pw));
+  }
+  $('#swatches').addEventListener('click', e => {
+    const b = e.target.closest('.swatch'); if (!b) return;
+    style.c = b.dataset.c; saveStyle(); renderStyle();
+    const s = shapes.find(x => x.id === selId); if (s){ s.c = style.c; saveSoon(); render(); }
+  });
+  $('#shape-fill').onchange = e => {
+    style.fill = e.target.checked; saveStyle();
+    const s = shapes.find(x => x.id === selId); if (s && 'fill' in s){ s.fill = style.fill; saveSoon(); render(); }
+  };
+  $$('#pen-width button').forEach(b => b.onclick = () => { style.pw = Number(b.dataset.w); saveStyle(); renderStyle(); });
+
+  function setTool(t){
+    tool = t; store.set('dash.tool', t);
+    board.dataset.tool = t; wrap.dataset.tool = t;
+    $$('#tool-mode button').forEach(b => { const on = b.dataset.tool === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (t !== 'shape') selId = null;
+    if (t === 'text') B.text.focus({ preventScroll: true }); else if (document.activeElement === B.text) B.text.blur();
+    render();
+  }
+  $$('#tool-mode button').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+
+  /* ----- 도형 추가 · 삭제 ----- */
+  function addShape(type){
+    const def = SHAPES[type], u = unit();
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 400;
+    const off = (insertN++ % 6) * u * (gridOn() ? 1 : 0.5);
+    let s = { id: uid(), type, c: style.c };
+    if (def.line){
+      let cx = W / 2 + off, cy = H / 2 + off;
+      if (gridOn()){ cx = snapP(cx); cy = snapP(cy); }
+      Object.assign(s, { x1: cx - 3 * u, y1: cy, x2: cx + 3 * u, y2: cy });
+    } else {
+      const w = def.size[0] * u, h = def.ratio ? w * def.ratio : def.size[1] * u;
+      let x0 = W / 2 - w / 2 + off, y0 = H / 2 - h / 2 + off;
+      if (gridOn()){ x0 = snapP(x0); y0 = snapP(y0); }
+      Object.assign(s, { x: x0 + w / 2, y: y0 + h / 2, w, h, r: 0, k: (def.k || 0) * u, fill: style.fill });
+    }
+    shapes.push(s); selId = s.id;
+    if (tool !== 'shape') setTool('shape'); else render();
+    saveSoon();
+  }
+  function deleteShape(id){
+    const i = shapes.findIndex(s => s.id === id); if (i < 0) return;
+    const [old] = shapes.splice(i, 1);
+    if (selId === id) selId = null;
+    saveSoon(); render();
+    return () => { shapes.splice(Math.min(i, shapes.length), 0, old); saveSoon(); render(); };
+  }
+  $('#shape-del').onclick = () => { if (!selId) return; const undo = deleteShape(selId); if (undo) toast('도형을 지웠습니다.', undo); };
+  $('#shape-dup').onclick = () => {
+    const s = shapes.find(x => x.id === selId); if (!s) return;
+    const c = JSON.parse(JSON.stringify(s)); c.id = uid();
+    const d = gridOn() ? B.state.size : 20;
+    if (c.type === 'pen') c.pts = c.pts.map(v => v + d);
+    else if (SHAPES[c.type].line){ c.x1 += d; c.y1 += d; c.x2 += d; c.y2 += d; }
+    else { c.x += d; c.y += d; }
+    shapes.push(c); selId = c.id; saveSoon(); render();
+  };
+  $('#draw-clear').onclick = () => {
+    if (!shapes.length) return;
+    const prev = shapes; shapes = []; selId = null; saveShapes(); render();
+    toast('판의 도형과 그림을 모두 지웠습니다.', () => { shapes = prev; saveShapes(); render(); });
+  };
+
+  /* ----- 포인터 조작 ----- */
+  const pt = e => { const r = svg.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  let erasedUndo = [];
+  function eraseAt(e){
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const g = el && el.closest && el.closest('#draw-layer .shp');
+    if (g){ const u = deleteShape(g.dataset.id); if (u) erasedUndo.push(u); }
+  }
+  svg.addEventListener('pointerdown', e => {
+    if (tool === 'text' || e.button > 0) return;
+    e.preventDefault();
+    const p = pt(e);
+    try{ svg.setPointerCapture(e.pointerId); }catch(err){}
+    if (tool === 'pen'){
+      action = { kind: 'pen', pts: [Math.round(p.x), Math.round(p.y)], id: e.pointerId };
+      const live = $('#live-pen'); live.setAttribute('stroke', style.c); live.setAttribute('stroke-width', style.pw); live.setAttribute('d', penD(action.pts));
+      return;
+    }
+    if (tool === 'erase'){ erasedUndo = []; action = { kind: 'erase', id: e.pointerId }; eraseAt(e); return; }
+    // 도형 도구
+    const h = e.target.closest('.hdl');
+    const s = shapes.find(x => x.id === selId);
+    if (h && s){
+      action = { kind: 'handle', h: h.dataset.h, s0: JSON.parse(JSON.stringify(s)), p0: p, id: e.pointerId };
+      return;
+    }
+    const g = e.target.closest('.shp');
+    if (g){
+      selId = g.dataset.id;
+      const cur = shapes.find(x => x.id === selId);
+      // 누른 도형을 맨 위로
+      shapes = shapes.filter(x => x !== cur).concat(cur);
+      action = { kind: 'move', s0: JSON.parse(JSON.stringify(cur)), p0: p, id: e.pointerId };
+      render(); return;
+    }
+    selId = null; action = null; render();
+  });
+  svg.addEventListener('pointermove', e => {
+    if (!action || e.pointerId !== action.id) return;
+    const p = pt(e);
+    if (action.kind === 'pen'){
+      const a = action.pts, lx = a[a.length - 2], ly = a[a.length - 1];
+      if (Math.hypot(p.x - lx, p.y - ly) < 2.5) return;
+      a.push(Math.round(p.x), Math.round(p.y));
+      $('#live-pen').setAttribute('d', penD(a));
+      return;
+    }
+    if (action.kind === 'erase'){ eraseAt(e); return; }
+    const s = shapes.find(x => x.id === selId); if (!s) return;
+    const s0 = action.s0, dx = p.x - action.p0.x, dy = p.y - action.p0.y;
+    if (action.kind === 'move') moveShape(s, s0, dx, dy);
+    else handleDrag(s, s0, action.h, p);
+    render();
+  });
+  function endAction(e){
+    if (!action || (e && e.pointerId !== action.id)) return;
+    if (action.kind === 'pen'){
+      const a = action.pts;
+      if (a.length === 2) a.push(a[0] + 0.1, a[1]);
+      shapes.push({ id: uid(), type: 'pen', c: style.c, w: style.pw, pts: a.map(v => Math.round(v)) });
+      saveSoon();
+    } else if (action.kind === 'erase'){
+      if (erasedUndo.length){ const us = erasedUndo.slice(); toast(us.length + '개를 지웠습니다.', () => us.reverse().forEach(u => u())); }
+    } else saveSoon();
+    action = null; render();
+  }
+  svg.addEventListener('pointerup', endAction);
+  svg.addEventListener('pointercancel', endAction);
+  svg.addEventListener('lostpointercapture', endAction);
+
+  function moveShape(s, s0, dx, dy){
+    if (s.type === 'pen'){ s.pts = s0.pts.map((v, i) => Math.round(v + (i % 2 ? dy : dx))); return; }
+    if (SHAPES[s.type].line){
+      let nx = s0.x1 + dx, ny = s0.y1 + dy;
+      if (gridOn()){ nx = snapP(nx); ny = snapP(ny); }
+      const ox = nx - s0.x1, oy = ny - s0.y1;
+      Object.assign(s, { x1: s0.x1 + ox, y1: s0.y1 + oy, x2: s0.x2 + ox, y2: s0.y2 + oy });
+      return;
+    }
+    let cx = s0.x + dx, cy = s0.y + dy;
+    const rr = ((s0.r % 360) + 360) % 360;
+    if (gridOn() && rr % 90 === 0){
+      const ew = rr % 180 ? s0.h : s0.w, eh = rr % 180 ? s0.w : s0.h;
+      cx = snapP(cx - ew / 2) + ew / 2; cy = snapP(cy - eh / 2) + eh / 2;
+    }
+    s.x = cx; s.y = cy;
+  }
+  function handleDrag(s, s0, h, p){
+    const def = SHAPES[s.type];
+    if (h === 'p1' || h === 'p2'){
+      let x = p.x, y = p.y;
+      if (gridOn()){ x = snapP(x); y = snapP(y); }
+      const ox = h === 'p1' ? s.x2 : s.x1, oy = h === 'p1' ? s.y2 : s.y1;
+      if (Math.hypot(x - ox, y - oy) < 10) return;
+      if (h === 'p1'){ s.x1 = x; s.y1 = y; } else { s.x2 = x; s.y2 = y; }
+      return;
+    }
+    if (h === 'rot'){
+      let a = Math.atan2(p.y - s0.y, p.x - s0.x) * 180 / Math.PI + 90;
+      a = Math.round(a / 15) * 15;
+      s.r = ((a % 360) + 360) % 360;
+      return;
+    }
+    const [sx, sy] = h.split(',').map(Number);
+    // 반대쪽 꼭짓점을 고정하고 크기를 바꿉니다.
+    const [ox, oy] = rotV(-sx * s0.w / 2, -sy * s0.h / 2, s0.r);
+    const O = { x: s0.x + ox, y: s0.y + oy };
+    const [lx, ly] = rotV(p.x - O.x, p.y - O.y, -s0.r);
+    const min = 16;
+    let w = Math.max(min, sx * lx), hh = Math.max(min, sy * ly);
+    const snap = gridOn() && right(s0);
+    const step = def.step || [1, 1];
+    if (def.ratio){
+      w = Math.max(w, hh / def.ratio);
+      if (snap) w = snapLen(w, step[0]);
+      hh = w * def.ratio;
+    } else if (snap){ w = snapLen(w, step[0]); hh = snapLen(hh, step[1]); }
+    if (def.k){
+      let k = s0.k * (s.type === 'cuboid' ? Math.min(w / s0.w, hh / s0.h) : w / s0.w);
+      if (snap) k = Math.round(k / B.state.size) * B.state.size;
+      const kmax = s.type === 'cuboid' ? Math.min(w, hh) * 0.6 : s.type === 'trap' ? w * 0.45 : w * 0.8;
+      s.k = Math.max(0, Math.min(k, kmax));
+    }
+    const [cx, cy] = rotV(sx * w / 2, sy * hh / 2, s0.r);
+    s.w = w; s.h = hh; s.x = O.x + cx; s.y = O.y + cy;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (B.tab() !== 'class' || tool !== 'shape' || !selId || B.isTyping(e.target) || dialogOpen()) return;
+    if (e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); $('#shape-del').click(); }
+    else if (e.key === 'Escape'){ selId = null; render(); }
+  });
+
+  /* ================= 판서 저장함 ================= */
+  const SAVE_KEY = 'dash.boardSaves';
+  const loadSaves = () => { try{ const v = JSON.parse(store.get(SAVE_KEY, '[]')); return Array.isArray(v) ? v.filter(x => x && typeof x === 'object' && typeof x.name === 'string') : []; }catch(e){ return []; } };
+  function writeSaves(list){
+    try{ localStorage.setItem(SAVE_KEY, JSON.stringify(list)); return true; }
+    catch(e){ toast('저장 공간이 부족합니다. 오래된 판서를 지운 뒤 다시 시도해 주세요.'); return false; }
+  }
+  const snapshot = name => ({ id: uid(), name, at: Date.now(), text: B.text.value, shapes: JSON.parse(JSON.stringify(shapes)), bg: B.state.bg, size: B.state.size, font: B.state.font });
+  function applySnap(sn){
+    saveShapes(); B.saveText();
+    if (['white','grid','lines'].includes(sn.bg)) B.state.bg = sn.bg;
+    if (Number(sn.size) >= 16 && Number(sn.size) <= 90) B.state.size = Number(sn.size);
+    if (B.fonts.includes(Number(sn.font))) B.state.font = Number(sn.font);
+    B.apply();
+    B.text.value = typeof sn.text === 'string' ? sn.text : ''; B.saveText();
+    shapes = sanitize(sn.shapes); selId = null; saveShapes(); render();
+  }
+  const fmtAt = t => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  function renderSaves(){
+    const list = loadSaves().sort((a, b) => (b.at || 0) - (a.at || 0));
+    $('#save-list').innerHTML = list.map(s => '<li data-id="' + esc(s.id) + '"><span class="n">' + esc(s.name) + '</span><span class="d">' + fmtAt(s.at) + ' · 도형 ' + ((s.shapes || []).length) + '개</span>' +
+      '<button type="button" class="btn small primary sv-load">불러오기</button><button type="button" class="btn small sv-over" title="지금 판으로 덮어쓰기">덮어쓰기</button><button type="button" class="ico del sv-del" aria-label="삭제">✕</button></li>').join('') ||
+      '<li class="empty">저장한 판서가 없습니다.</li>';
+  }
+  const savesDialog = $('#saves-dialog');
+  const openDlg = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+  const closeDlg = d => { if (d.open) d.close(); };
+  $('#saves-open').onclick = () => { renderSaves(); $('#save-name').value = ''; openDlg(savesDialog); $('#save-name').focus(); };
+  $('#saves-close').onclick = $('#saves-done').onclick = () => closeDlg(savesDialog);
+  function addSave(){
+    const inp = $('#save-name');
+    const d = new Date();
+    const name = inp.value.trim().slice(0, 40) || ('판서 ' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()));
+    if (!B.text.value.trim() && !shapes.length){ toast('판이 비어 있습니다.'); return; }
+    const list = loadSaves();
+    if (list.length >= 100){ toast('최대 100장까지 저장할 수 있습니다. 필요 없는 판서를 지워 주세요.'); return; }
+    if (writeSaves(list.concat(snapshot(name)))){ inp.value = ''; renderSaves(); toast('"' + name + '"(으)로 저장했습니다.'); }
+  }
+  $('#save-add').onclick = addSave;
+  $('#save-name').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); addSave(); } });
+  $('#save-list').addEventListener('click', e => {
+    const li = e.target.closest('li[data-id]'); if (!li) return;
+    const list = loadSaves(), i = list.findIndex(s => s.id === li.dataset.id); if (i < 0) return;
+    const item = list[i];
+    if (e.target.closest('.sv-load')){
+      const prev = snapshot('(되돌리기)');
+      applySnap(item); closeDlg(savesDialog);
+      toast('"' + item.name + '"을(를) 불러왔습니다.', () => applySnap(prev));
+    } else if (e.target.closest('.sv-over')){
+      if (!confirm('"' + item.name + '"을(를) 지금 판의 내용으로 덮어쓸까요?')) return;
+      list[i] = { ...snapshot(item.name), id: item.id };
+      if (writeSaves(list)){ renderSaves(); toast('덮어썼습니다.'); }
+    } else if (e.target.closest('.sv-del')){
+      list.splice(i, 1);
+      if (writeSaves(list)){ renderSaves(); toast('"' + item.name + '"을(를) 지웠습니다.', () => { writeSaves(loadSaves().concat(item)); renderSaves(); }); }
+    }
+  });
+  $('#save-new').onclick = () => {
+    if (!B.text.value && !shapes.length){ closeDlg(savesDialog); return; }
+    const prev = snapshot('(되돌리기)');
+    B.text.value = ''; B.saveText(); shapes = []; selId = null; saveShapes(); render();
+    closeDlg(savesDialog);
+    toast('새 판을 열었습니다. 저장하지 않은 내용은 되돌리기로 복구할 수 있습니다.', () => applySnap(prev));
+  };
+  $('#save-export').onclick = () => {
+    const list = loadSaves();
+    if (!list.length){ toast('내보낼 판서가 없습니다.'); return; }
+    const blob = new Blob([JSON.stringify({ app: 'dashboard-boards', version: 1, exportedAt: new Date().toISOString(), boards: list })], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'board-saves-' + D.todayStr() + '.json';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  $('#save-import').onclick = () => { $('#save-file').value = ''; $('#save-file').click(); };
+  $('#save-file').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    let data; try{ data = JSON.parse(await f.text()); }catch(err){ toast('파일을 읽을 수 없습니다.'); return; }
+    if (!data || data.app !== 'dashboard-boards' || !Array.isArray(data.boards)){ toast('판서 저장함에서 내보낸 파일이 아닙니다.'); return; }
+    const list = loadSaves(), ids = new Set(list.map(s => s.id));
+    const add = data.boards.filter(b => b && typeof b.name === 'string' && !ids.has(b.id)).map(b => ({
+      id: typeof b.id === 'string' ? b.id.slice(0, 40) : uid(), name: b.name.slice(0, 40), at: Number(b.at) || Date.now(),
+      text: typeof b.text === 'string' ? b.text : '', shapes: sanitize(b.shapes), bg: b.bg, size: b.size, font: b.font
+    }));
+    if (!add.length){ toast('새로 가져올 판서가 없습니다.'); return; }
+    if (writeSaves(list.concat(add).slice(-100))){ renderSaves(); toast('판서 ' + add.length + '장을 가져왔습니다.'); }
+  });
+
+  /* ================= 번호 뽑기 ================= */
+  const pickDialog = $('#pick-dialog');
+  let pick = { total: 25, count: 1, norepeat: true, exclude: '', picked: [], last: [] };
+  try{ const s = JSON.parse(store.get('dash.picker', '{}')); if (s && typeof s === 'object') Object.assign(pick, s); }catch(e){}
+  const clampInt = (v, lo, hi, d) => { v = Math.round(Number(v)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  function cleanPick(){
+    pick.total = clampInt(pick.total, 1, 99, 25); pick.count = clampInt(pick.count, 1, 10, 1);
+    pick.norepeat = pick.norepeat !== false; pick.exclude = String(pick.exclude || '').slice(0, 200);
+    pick.picked = (Array.isArray(pick.picked) ? pick.picked : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= pick.total);
+    pick.last = (Array.isArray(pick.last) ? pick.last : []).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= pick.total);
+  }
+  cleanPick();
+  const savePick = () => store.set('dash.picker', JSON.stringify(pick));
+  const excluded = () => {
+    const set = new Set();
+    pick.exclude.split(/[\s,，.·]+/).forEach(t => {
+      const m = t.match(/^(\d+)(?:[-~](\d+))?$/); if (!m) return;
+      const a = Number(m[1]), b = m[2] ? Number(m[2]) : a;
+      for (let i = Math.min(a, b); i <= Math.min(Math.max(a, b), 99); i++) set.add(i);
+    });
+    return set;
+  };
+  const available = () => {
+    const ex = excluded(), done = new Set(pick.norepeat ? pick.picked : []);
+    const out = []; for (let i = 1; i <= pick.total; i++) if (!ex.has(i) && !done.has(i)) out.push(i);
+    return out;
+  };
+  function renderPick(){
+    $('#pick-total').value = pick.total; $('#pick-count').value = pick.count;
+    $('#pick-norepeat').checked = pick.norepeat; $('#pick-exclude').value = pick.exclude;
+    const left = available().length, ex = excluded(); let exN = 0; ex.forEach(n => { if (n <= pick.total) exN++; });
+    $('#pick-left').textContent = '전체 ' + pick.total + '명' + (exN ? ' · 빼둔 번호 ' + exN + '개' : '') + (pick.norepeat ? ' · 남은 번호 ' + left + '개' : '');
+    $('#pick-history').innerHTML = pick.picked.length ? pick.picked.map(n => '<span>' + n + '</span>').join('') : '';
+    $('#pick-go').disabled = rolling || !left;
+    $('#pick-go').textContent = left ? '뽑기' : '모두 뽑았습니다';
+  }
+  function showNums(list, ph){
+    const st = $('#pick-stage');
+    st.classList.toggle('many', list.length > 2);
+    st.innerHTML = list.length ? list.map(n => '<span class="pick-num">' + n + '<small>번</small></span>').join('') : '<span class="pick-ph">' + (ph || '준비') + '</span>';
+  }
+  let rolling = false;
+  function draw(){
+    if (rolling) return;
+    const pool = available();
+    if (!pool.length){ renderPick(); return; }
+    const n = Math.min(pick.count, pool.length);
+    const res = [];
+    const bag = pool.slice();
+    for (let i = 0; i < n; i++){
+      const r = new Uint32Array(1); crypto.getRandomValues(r);
+      res.push(bag.splice(r[0] % bag.length, 1)[0]);
+    }
+    res.sort((a, b) => a - b);
+    const finish = () => {
+      rolling = false; $('#pick-stage').classList.remove('rolling');
+      showNums(res); pick.last = res; pick.picked = pick.picked.concat(res); savePick(); renderPick();
+    };
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || pool.length === 1){ finish(); return; }
+    rolling = true; renderPick(); $('#pick-stage').classList.add('rolling');
+    const t0 = Date.now();
+    (function spin(){
+      if (Date.now() - t0 > 900){ finish(); return; }
+      const fake = []; for (let i = 0; i < n; i++) fake.push(pool[Math.floor(Math.random() * pool.length)]);
+      showNums(fake);
+      setTimeout(spin, 70);
+    })();
+  }
+  $('#pick-open').onclick = () => { cleanPick(); renderPick(); showNums(pick.last); openDlg(pickDialog); $('#pick-go').focus(); };
+  $('#pick-close').onclick = () => closeDlg(pickDialog);
+  $('#pick-go').onclick = draw;
+  $('#pick-reset').onclick = () => { if (rolling) return; pick.picked = []; pick.last = []; savePick(); showNums([]); renderPick(); };
+  const onSet = () => {
+    pick.total = clampInt($('#pick-total').value, 1, 99, pick.total);
+    pick.count = clampInt($('#pick-count').value, 1, 10, pick.count);
+    pick.norepeat = $('#pick-norepeat').checked; pick.exclude = $('#pick-exclude').value.slice(0, 200);
+    cleanPick(); savePick(); renderPick();
+  };
+  ['#pick-total', '#pick-count', '#pick-norepeat', '#pick-exclude'].forEach(s => $(s).addEventListener('change', onSet));
+  $('#pick-exclude').addEventListener('input', () => { pick.exclude = $('#pick-exclude').value.slice(0, 200); savePick(); renderPick(); });
+  pickDialog.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing && !(e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') && !e.target.closest('button')){ e.preventDefault(); draw(); }
+  });
+
+  /* ----- 시작 ----- */
+  renderStyle();
+  setTool(tool);
+  if (tool === 'text') B.text.blur();
+})();
+</script>
+
 <!-- ============ 일정·메모 (Firebase 필요) ============ -->
 <script type="module">
 const D = window.Dash;
@@ -1321,7 +2077,7 @@ async function main(){
     $(selector).addEventListener('change',()=>eventDraftRevision++);
   });
   const CHANNELS = {
-    ev:   { col: () => evCol(),   key: 'events', render: () => { renderCalendar(); renderDay(); } },
+    ev:   { col: () => evCol(),   key: 'events', render: () => { renderCalendar(); renderDay(); if ($('#hol-dialog').open) renderHolDialog(); } },
     memo: { col: () => memoCol(), key: 'memos',  render: () => renderMemos() },
     link: { col: () => linkCol(), key: 'links',  render: () => renderLinks() },
     rule: { col: () => ruleCol(), key: 'rules',  render: () => renderRules() }
@@ -1358,6 +2114,24 @@ async function main(){
   const parseDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const evSort = (a, b) => (a.time || '').localeCompare(b.time || '') || (a.createdAt || 0) - (b.createdAt || 0);
 
+  /* ----- 공휴일: 2025~2030 법정 공휴일 (관공서의 공휴일에 관한 규정 기준, 2026년부터 노동절·제헌절 포함) ----- */
+  // 키: YYMMDD. 새 해의 공휴일은 이 표에 이어서 적으면 됩니다. 임시공휴일은 달력의 "휴일" 버튼으로 추가합니다.
+  const HOLIDAYS = {'250101':'신정','250127':'임시공휴일','250128':'설 연휴','250129':'설날','250130':'설 연휴','250301':'삼일절','250303':'삼일절 대체공휴일','250505':'부처님오신날·어린이날','250506':'대체공휴일','250603':'대통령선거','250606':'현충일','250815':'광복절','251003':'개천절','251005':'추석 연휴','251006':'추석','251007':'추석 연휴','251008':'추석 대체공휴일','251009':'한글날','251225':'성탄절','260101':'신정','260216':'설 연휴','260217':'설날','260218':'설 연휴','260301':'삼일절','260302':'삼일절 대체공휴일','260501':'노동절','260505':'어린이날','260524':'부처님오신날','260525':'부처님오신날 대체공휴일','260603':'지방선거','260606':'현충일','260717':'제헌절','260815':'광복절','260817':'광복절 대체공휴일','260924':'추석 연휴','260925':'추석','260926':'추석 연휴','261003':'개천절','261005':'개천절 대체공휴일','261009':'한글날','261225':'성탄절','270101':'신정','270206':'설 연휴','270207':'설날','270208':'설 연휴','270209':'설날 대체공휴일','270301':'삼일절','270501':'노동절','270503':'노동절 대체공휴일','270505':'어린이날','270513':'부처님오신날','270606':'현충일','270717':'제헌절','270719':'제헌절 대체공휴일','270815':'광복절','270816':'광복절 대체공휴일','270914':'추석 연휴','270915':'추석','270916':'추석 연휴','271003':'개천절','271004':'개천절 대체공휴일','271009':'한글날','271011':'한글날 대체공휴일','271225':'성탄절','271227':'성탄절 대체공휴일','280101':'신정','280126':'설 연휴','280127':'설날','280128':'설 연휴','280301':'삼일절','280412':'국회의원선거','280501':'노동절','280502':'부처님오신날','280505':'어린이날','280606':'현충일','280717':'제헌절','280815':'광복절','281002':'추석 연휴','281003':'개천절·추석','281004':'추석 연휴','281005':'추석 대체공휴일','281009':'한글날','281225':'성탄절','290101':'신정','290212':'설 연휴','290213':'설날','290214':'설 연휴','290301':'삼일절','290501':'노동절','290505':'어린이날','290507':'어린이날 대체공휴일','290520':'부처님오신날','290521':'부처님오신날 대체공휴일','290606':'현충일','290717':'제헌절','290815':'광복절','290921':'추석 연휴','290922':'추석','290923':'추석 연휴','290924':'추석 대체공휴일','291003':'개천절','291009':'한글날','291225':'성탄절','300101':'신정','300202':'설 연휴','300203':'설날','300204':'설 연휴','300205':'설날 대체공휴일','300301':'삼일절','300327':'대통령선거','300501':'노동절','300505':'어린이날','300506':'어린이날 대체공휴일','300509':'부처님오신날','300606':'현충일','300612':'지방선거','300717':'제헌절','300815':'광복절','300911':'추석 연휴','300912':'추석','300913':'추석 연휴','301003':'개천절','301009':'한글날','301225':'성탄절'};
+  const holKey = ds => ds.slice(2).replace(/-/g, '');
+  const holShort = n => n.includes('대체공휴일') ? '대체공휴일' : n;
+  const fmtHolDate = ds => { const d = parseDate(ds); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + ' (' + DOW[d.getDay()] + ')'; };
+  function holidayMap(){
+    const map = {};
+    state.events.forEach(e => { if (e.holiday === true) (map[e.date] = map[e.date] || []).push(e); });
+    return map;
+  }
+  function holidayNames(ds, map){
+    const out = [];
+    if (HOLIDAYS[holKey(ds)]) out.push(HOLIDAYS[holKey(ds)]);
+    ((map || holidayMap())[ds] || []).slice().sort(evSort).forEach(e => { if (!out.includes(e.title)) out.push(e.title); });
+    return out;
+  }
+
   function renderCalendar(){
     const y = state.vy, m = state.vm;
     $('#cal-title').textContent = y + '년 ' + (m + 1) + '월';
@@ -1365,8 +2139,8 @@ async function main(){
     const first = new Date(y, m, 1).getDay();
     const dim = new Date(y, m + 1, 0).getDate();
     const rows = Math.ceil((first + dim) / 7);
-    const by = {};
-    state.events.forEach(e => { (by[e.date] = by[e.date] || []).push(e); });
+    const by = {}, hmap = holidayMap();
+    state.events.forEach(e => { if (e.holiday !== true) (by[e.date] = by[e.date] || []).push(e); });
     const today = todayStr();
     let html = '';
     for (let i = 0; i < rows * 7; i++){
@@ -1379,10 +2153,14 @@ async function main(){
       if (ds === state.sel) cls.push('sel');
       if (dt.getDay() === 0) cls.push('sun');
       if (dt.getDay() === 6) cls.push('sat');
-      const chips = evs.slice(0, 2).map(e => '<span class="chip">' + (e.time ? esc(e.time) + ' ' : '') + esc(e.title) + '</span>').join('');
-      const more = evs.length > 2 ? '<span class="more">+' + (evs.length - 2) + '개 더</span>' : '';
+      const hn = holidayNames(ds, hmap);
+      if (hn.length) cls.push('holiday');
+      const hol = hn.length ? '<span class="hol" title="' + esc(hn.join(', ')) + '">' + esc([...new Set(hn.map(holShort))].join('·')) + '</span>' : '';
+      const lim = hn.length ? 2 : 3;
+      const chips = evs.slice(0, lim).map(e => '<span class="chip">' + (e.time ? esc(e.time) + ' ' : '') + esc(e.title) + '</span>').join('');
+      const more = evs.length > lim ? '<span class="more">+' + (evs.length - lim) + '개 더</span>' : '';
       const dots = evs.length ? '<span class="dots">' + '●'.repeat(Math.min(evs.length, 3)) + '</span>' : '';
-      html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + ds + '"><span class="num">' + dt.getDate() + '</span>' + chips + more + dots + '</button>';
+      html += '<button type="button" class="' + cls.join(' ') + '" data-date="' + ds + '"><span class="num">' + dt.getDate() + '</span>' + hol + chips + more + dots + '</button>';
     }
     $('#cal-grid').innerHTML = html;
   }
@@ -1390,10 +2168,13 @@ async function main(){
   function renderDay(){
     const d = parseDate(state.sel);
     $('#day-title').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일' + (state.sel === todayStr() ? ' (오늘)' : '');
+    const hn = state.user ? holidayNames(state.sel) : [];
+    $('#day-hol').hidden = !hn.length;
+    $('#day-hol').innerHTML = hn.map(n => '<span>' + esc(n) + '</span>').join('');
     if (!state.user) return;
     if (state.editingEv){ state.dirtyDay = true; return; }
     state.dirtyDay = false;
-    const list = state.events.filter(e => e.date === state.sel).sort(evSort);
+    const list = state.events.filter(e => e.date === state.sel && e.holiday !== true).sort(evSort);
     if (!list.length){ $('#ev-list').innerHTML = '<li class="empty">이 날은 일정이 없습니다.</li>'; return; }
     $('#ev-list').innerHTML = list.map(e => {
       if (state.editingEv === e.id) return '';
@@ -1515,6 +2296,41 @@ async function main(){
   let observedToday=todayStr();
   document.addEventListener('daychange', () => { if(state.sel===observedToday && !state.editingEv){state.sel=todayStr();const n=new Date();state.vy=n.getFullYear();state.vm=n.getMonth();} observedToday=todayStr(); renderCalendar(); renderDay(); });
 
+  /* ----- 휴일 관리 창 (임시공휴일·재량휴업일: 일정과 같은 곳에 holiday 표시로 저장) ----- */
+  const holDialog = $('#hol-dialog');
+  function renderHolDialog(){
+    const today = todayStr();
+    const list = state.events.filter(e => e.holiday === true).sort((a, b) => a.date.localeCompare(b.date) || evSort(a, b));
+    $('#hol-custom').innerHTML = list.map(e => '<li data-id="' + esc(e.id) + '"' + (e.date < today ? ' class="past"' : '') + '><span class="d">' + fmtHolDate(e.date) + '</span><span class="n">' + esc(e.title) + '</span><button type="button" class="ico del" title="삭제" aria-label="삭제">✕</button></li>').join('') || '<li class="empty">아직 없습니다.</li>';
+    const yy = String(state.vy).slice(2);
+    $('#hol-builtin-sum').textContent = state.vy + '년 법정 공휴일 보기';
+    $('#hol-builtin').innerHTML = Object.keys(HOLIDAYS).filter(k => k.startsWith(yy)).map(k => {
+      const ds = '20' + k.slice(0, 2) + '-' + k.slice(2, 4) + '-' + k.slice(4);
+      return '<li><span class="d">' + fmtHolDate(ds) + '</span><span class="n">' + esc(HOLIDAYS[k]) + '</span></li>';
+    }).join('') || '<li class="empty">이 해의 공휴일 자료가 없습니다.</li>';
+  }
+  function addHoliday(){
+    if (!state.user) return;
+    const date = $('#hol-date').value, name = $('#hol-name').value.trim().slice(0, 20);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast('날짜를 선택해 주세요.'); $('#hol-date').focus(); return; }
+    if (!name){ toast('휴일 이름을 적어 주세요.'); $('#hol-name').focus(); return; }
+    if (state.events.some(e => e.holiday === true && e.date === date && e.title === name)){ toast('이미 추가된 휴일입니다.'); return; }
+    safe(setDoc(doc(evCol()), { date, time: '', title: name, holiday: true, createdAt: Date.now() }), 'ev');
+    toast(fmtHolDate(date) + ' ' + name + '을(를) 추가했습니다.');
+  }
+  $('#hol-open').onclick = () => { $('#hol-date').value = state.sel; renderHolDialog(); if (holDialog.showModal) holDialog.showModal(); else holDialog.setAttribute('open', ''); };
+  $('#hol-close').onclick = $('#hol-done').onclick = () => { if (holDialog.open) holDialog.close(); };
+  $('#hol-add').onclick = addHoliday;
+  $('#hol-name').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); addHoliday(); } });
+  $$('.hol-quick [data-name]').forEach(b => b.onclick = () => { $('#hol-name').value = b.dataset.name; $('#hol-name').focus(); });
+  $('#hol-custom').addEventListener('click', e => {
+    const li = e.target.closest('li[data-id]'); if (!li || !e.target.closest('.del') || !state.user) return;
+    const ev = state.events.find(x => x.id === li.dataset.id); if (!ev) return;
+    const uid = state.user.uid, copy = { date: ev.date, time: '', title: ev.title, holiday: true, createdAt: ev.createdAt || Date.now() };
+    safe(deleteDoc(doc(db, 'users', uid, 'events', ev.id)), 'ev');
+    toast('휴일을 삭제했습니다.', () => safe(setDoc(doc(db, 'users', uid, 'events', ev.id), copy), 'ev'));
+  });
+
   /* ================= 메모 ================= */
   const memoMeta=m=>({important:!!m.important,due:typeof m.due==='string'?m.due:''});
   const memoSort=(a,b)=>(a.done?1:0)-(b.done?1:0)||(b.important?1:0)-(a.important?1:0)||(a.due||'9999-99-99').localeCompare(b.due||'9999-99-99')||(a.createdAt||0)-(b.createdAt||0);
@@ -1522,14 +2338,7 @@ async function main(){
   let memoFilter='all';
   $('#memo-search').oninput=()=>renderMemos();
   $$('#memo-filter button').forEach(b=>b.onclick=()=>{memoFilter=b.dataset.filter;$$('#memo-filter button').forEach(x=>x.classList.toggle('on',x===b));renderMemos();});
-  $('#home-task-list').onchange=e=>{const id=e.target.dataset.id;if(!id || !state.user)return;safe(updateDoc(doc(db,'users',state.user.uid,'memos',id),{done:e.target.checked}),'memo');};
-  function renderHomeTasks(){
-    const items=state.memos.filter(m=>!m.done).sort(memoSort);
-    $('#home-task-count').textContent=items.length;
-    $('#home-task-list').innerHTML=items.slice(0,5).map(m=>'<li class="memo-item"><input type="checkbox" data-id="'+esc(m.id)+'" aria-label="'+esc(m.text)+' 완료"><div class="task-content"><span class="txt">'+(m.important?'★ ':'')+esc(m.text)+'</span>'+dueLabel(m)+'</div></li>').join('') || '<li class="empty">남은 할 일이 없습니다.</li>';
-  }
   function renderMemos(){
-    renderHomeTasks();
     const ul = $('#memo-list');
     if (!state.user){ ul.innerHTML = ''; return; }
     const open = state.memos.filter(m => !m.done).length;
@@ -1861,7 +2670,7 @@ async function main(){
     const uid = state.user.uid;
     const ops = [];
     evs.forEach(x => ops.push([doc(db, 'users', uid, 'events', okId(x.id) ? x.id : doc(evCol()).id),
-      { date: x.date, time: typeof x.time === 'string' ? x.time : '', title: x.title.trim().slice(0, 100), createdAt: Number(x.createdAt) || Date.now() }]));
+      { date: x.date, time: typeof x.time === 'string' ? x.time : '', title: x.title.trim().slice(0, 100), createdAt: Number(x.createdAt) || Date.now(), ...(x.holiday === true ? { holiday: true } : {}) }]));
     mem.forEach(x => ops.push([doc(db, 'users', uid, 'memos', okId(x.id) ? x.id : doc(memoCol()).id),
       { text: x.text.trim().slice(0, 300), done: !!x.done, important:!!x.important, due:validDate(x.due)?x.due:'', createdAt: Number(x.createdAt) || Date.now() }]));
     rls.forEach(x => ops.push([doc(db, 'users', uid, 'rules', okId(x.id) ? x.id : doc(ruleCol()).id),
