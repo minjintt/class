@@ -437,8 +437,14 @@ body.standalone .standalone-note{display:block}
 }
 
 /* ---------- 홈: 큰 달력 ---------- */
-.home-grid{grid-template-columns:minmax(0,2.6fr) minmax(300px,1fr)}
-body:not(.authed) .home-grid{grid-template-columns:1fr}
+/* 달력은 화면 전체 폭, 시계·일정 입력은 달력 아래에 나란히 */
+.home-grid{grid-template-columns:1fr; max-width:none}
+#pane-home .page-heading{max-width:none}
+#day-card{scroll-margin-bottom:16px}
+@media (hover:none) and (pointer:coarse) and (max-width:960px){#day-card{scroll-margin-bottom:calc(96px + env(safe-area-inset-bottom))}}
+.home-right{display:grid !important; grid-template-columns:minmax(260px,1fr) minmax(0,2.2fr); align-items:start}
+body:not(.authed) .home-right{grid-template-columns:1fr}
+@media (max-width:760px){.home-right{grid-template-columns:1fr}}
 body:not(.authed) .home-left{display:none}
 .home-right .clock-card{flex-direction:column; align-items:flex-start; gap:2px; padding:18px 22px}
 .home-right .big-time{font-size:clamp(2rem,3.2vw,3.1rem)}
@@ -2280,7 +2286,12 @@ async function main(){
     const d = parseDate(state.sel);
     state.vy = d.getFullYear(); state.vm = d.getMonth();
     renderCalendar(); renderDay();
-
+    // 일정 칸이 화면 아래에 가려져 있으면 그 칸이 보이도록 내려갑니다.
+    const card = $('#day-card'), r = card.getBoundingClientRect();
+    if (r.top > window.innerHeight - 160 || r.bottom > window.innerHeight){
+      const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
   });
   function moveMonth(delta){
     const d = new Date(state.vy, state.vm + delta, 1);
